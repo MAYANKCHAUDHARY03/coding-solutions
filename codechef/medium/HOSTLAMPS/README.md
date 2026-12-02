@@ -63,17 +63,32 @@ In the end, $3$ lamps are on.
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T15:19:07.164Z  
+**Submitted:** 2026-12-02T15:19:57.826Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
 using namespace std;
-
 int main() {
-	// your code goes here
-
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        int k = sqrt(N);
+        while ((k + 1) * (k + 1) <= N) k++;
+        while (k * k > N) k--;
+        
+        if (k % 2 == 0) {
+            int m = k / 2;
+            cout << m * (2 * m + 1) << endl;
+        } else {
+            int m = (k - 1) / 2;
+            int base = m * k + 1;
+            int p = N - k * k;
+            cout << base + p << endl;
+        }
+    }
 }
-
 ```
 
 ---
