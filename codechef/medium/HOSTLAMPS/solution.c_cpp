@@ -1,7 +1,23 @@
 #include <bits/stdc++.h>
 using namespace std;
-
 int main() {
-	// your code goes here
-
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        int k = sqrt(N);
+        while ((k + 1) * (k + 1) <= N) k++;
+        while (k * k > N) k--;
+        
+        if (k % 2 == 0) {
+            int m = k / 2;
+            cout << m * (2 * m + 1) << endl;
+        } else {
+            int m = (k - 1) / 2;
+            int base = m * k + 1;
+            int p = N - k * k;
+            cout << base + p << endl;
+        }
+    }
 }
