@@ -2,6 +2,49 @@
 using namespace std;
 
 int main() {
-	// your code goes here
+    int t;
+    cin >> t;
+    while (t--) {
+        int n, k;
+        cin >> n >> k;
+        int a[2005];
+        for (int i = 0; i < n; i++)
+            cin >> a[i];
+        int cnt = 0;
+        bool possible = false;
+        for (int i = 0; i < n; i++) {
+            bool ok = true;
+            if (a[i] == 1)
+                continue;
+            for (int j = 0; j < n; j++) {
+                if (i != j && gcd(a[i], a[j]) != 1) {
+                    ok = false;
+                    break;
+                }
+            }
+            if (ok) {
+                cnt++;
 
+                int l = 1;
+                bool valid = true;
+                for (int j = 0; j < n; j++) {
+                    if (i == j)
+                        continue;
+                    int g = gcd(l, a[j]);
+
+                    if (l / g > k / a[j]) {
+                        valid = false;
+                        break;
+                    }
+                    l = (l / g) * a[j];
+                }
+                if (valid)
+                    possible = true;
+            }
+        }
+        if (possible && cnt % 2 == 1)
+            cout << "Alice\n";
+        else
+            cout << "Bob\n";
+    }
 }
