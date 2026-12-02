@@ -14,7 +14,7 @@ int main() {
             cout << "FAIL\n";
         }
     }
-    else{
-        cout<<"FAIL\n";
+    else {
+        cout << "FAIL\n";
     }
 }
