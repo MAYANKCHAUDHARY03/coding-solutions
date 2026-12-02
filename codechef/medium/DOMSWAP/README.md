@@ -71,11 +71,10 @@ In total, $6 + 2 + 3 = 11$ pairs change.
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T15:05:23.521Z  
+**Submitted:** 2026-12-02T15:24:15.791Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
-
 using namespace std;
 
 int main() {
@@ -84,14 +83,16 @@ int main() {
     while (t--) {
         int n, x, y;
         cin >> n >> x >> y;
+
         int a[200005], b[200005];
+
         for (int i = 1; i <= n; i++)
             cin >> a[i];
         for (int i = 1; i <= n; i++)
             cin >> b[i];
         int l = min(b[x], b[y]);
         int r = max(b[x], b[y]);
-        long long ans = (long long) a[x] * a[y];
+        long long ans = (long long)a[x] * a[y];
         for (int i = 1; i <= n; i++) {
             if (i != x && i != y && b[i] > l && b[i] < r) {
                 ans += (long long)(a[x] + a[y]) * a[i];
