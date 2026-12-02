@@ -74,11 +74,10 @@ Alice
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T15:08:53.541Z  
+**Submitted:** 2026-12-02T15:29:20.848Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
-
 using namespace std;
 
 int main() {
@@ -93,33 +92,27 @@ int main() {
         int cnt = 0;
         bool possible = false;
         for (int i = 0; i < n; i++) {
-            bool ok = true;
             if (a[i] == 1)
                 continue;
+            bool ok = true;
+            int l = 1;
             for (int j = 0; j < n; j++) {
-                if (i != j && gcd(a[i], a[j]) != 1) {
+                if (i == j)
+                    continue;
+                if (gcd(a[i], a[j]) != 1) {
                     ok = false;
                     break;
                 }
+                int g = gcd(l, a[j]);
+                if (l / g > k / a[j]) {
+                    ok = false;
+                    break;
+                }
+                l = (l / g) * a[j];
             }
             if (ok) {
                 cnt++;
-
-                int l = 1;
-                bool valid = true;
-                for (int j = 0; j < n; j++) {
-                    if (i == j)
-                        continue;
-                    int g = gcd(l, a[j]);
-
-                    if (l / g > k / a[j]) {
-                        valid = false;
-                        break;
-                    }
-                    l = (l / g) * a[j];
-                }
-                if (valid)
-                    possible = true;
+                possible = true;
             }
         }
         if (possible && cnt % 2 == 1)
