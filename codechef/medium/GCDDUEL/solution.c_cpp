@@ -1,39 +1,54 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+int lcmcap(int a, int b, int k) {
+    int g = gcd(a, b);
+
+    if (a / g > k / b)
+        return k + 1;
+
+    return (a / g) * b;
+}
 int main() {
     int t;
     cin >> t;
     while (t--) {
         int n, k;
         cin >> n >> k;
-        int a[2005];
-        for (int i = 0; i < n; i++)
-            cin >> a[i];
-        int cnt = 0;
-        bool possible = false;
+        int a[2005], p[2005], s[2005];
+        bool ok[2005];
         for (int i = 0; i < n; i++) {
-            if (a[i] == 1)
-                continue;
-            bool ok = true;
-            int l = 1;
-            for (int j = 0; j < n; j++) {
-                if (i == j)
-                    continue;
+            cin >> a[i];
+            ok[i] = true;
+        }
+        int cnt = 0;
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
                 if (gcd(a[i], a[j]) != 1) {
-                    ok = false;
-                    break;
+                    ok[i] = false;
+                    ok[j] = false;
                 }
-                int g = gcd(l, a[j]);
-                if (l / g > k / a[j]) {
-                    ok = false;
-                    break;
-                }
-                l = (l / g) * a[j];
             }
-            if (ok) {
+        }
+        p[0] = a[0];
+        for (int i = 1; i < n; i++)
+            p[i] = lcmcap(p[i-1], a[i], k);
+        s[n-1] = a[n-1];
+        for (int i = n-2; i >= 0; i--)
+            s[i] = lcmcap(s[i+1], a[i], k);
+
+        bool possible = false;
+
+        for (int i = 0; i < n; i++) {
+            if (ok[i] && a[i] > 1) {
                 cnt++;
-                possible = true;
+                int l = 1, r = 1;
+                if (i > 0)
+                    l = p[i-1];
+                if (i < n-1)
+                    r = s[i+1];
+                if (lcmcap(l, r, k) <= k)
+                    possible = true;
             }
         }
         if (possible && cnt % 2 == 1)
