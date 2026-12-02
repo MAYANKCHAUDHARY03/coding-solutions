@@ -71,7 +71,7 @@ In total, $6 + 2 + 3 = 11$ pairs change.
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T15:02:00.548Z  
+**Submitted:** 2026-12-02T15:03:03.826Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
