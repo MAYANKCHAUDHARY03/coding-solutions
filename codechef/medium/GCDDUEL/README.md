@@ -74,7 +74,7 @@ Alice
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T15:29:20.848Z  
+**Submitted:** 2026-12-02T15:30:37.014Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
