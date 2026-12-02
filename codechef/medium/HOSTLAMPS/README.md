@@ -63,10 +63,11 @@ In the end, $3$ lamps are on.
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T14:58:26.450Z  
+**Submitted:** 2026-12-02T14:58:59.178Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
+
 using namespace std;
 
 int main() {
@@ -85,7 +86,7 @@ int main() {
 
         for (int i = 1; i <= n; i++)
             ans += a[i];
- cout << ans << endl;
+        cout << ans << endl;
     }
 }
 ```
