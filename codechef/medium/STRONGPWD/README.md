@@ -65,17 +65,33 @@ xxxxyyzzzz
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T15:00:07.348Z  
+**Submitted:** 2026-12-02T15:00:23.328Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
 using namespace std;
-
 int main() {
-	// your code goes here
+    int t;
+    cin >> t;
+    while (t--) {
+        int n, ans = 0;
+        string s;
+        cin >> n >> s;
 
+        int c = 1;
+
+        for (int i = 1; i < n; i++) {
+            if (s[i] == s[i-1])
+                c++;
+            else {
+                ans += c / 3;
+                c = 1;
+            }
+        }
+        ans += c / 3;
+        cout << ans << endl;
+    }
 }
-
 ```
 
 ---
