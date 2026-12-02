@@ -65,10 +65,11 @@ xxxxyyzzzz
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T15:00:23.328Z  
+**Submitted:** 2026-12-02T15:00:32.461Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
+
 using namespace std;
 int main() {
     int t;
@@ -77,11 +78,9 @@ int main() {
         int n, ans = 0;
         string s;
         cin >> n >> s;
-
         int c = 1;
-
         for (int i = 1; i < n; i++) {
-            if (s[i] == s[i-1])
+            if (s[i] == s[i - 1])
                 c++;
             else {
                 ans += c / 3;
