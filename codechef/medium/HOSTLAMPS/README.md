@@ -63,32 +63,17 @@ In the end, $3$ lamps are on.
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T14:58:59.178Z  
+**Submitted:** 2026-12-02T15:19:07.164Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
-
 using namespace std;
 
 int main() {
-    int t;
-    cin >> t;
-    while (t--) {
-        int n, ans = 0;
-        cin >> n;
-        int a[101] = {};
-        for (int k = 1; k <= n; k++) {
-            for (int j = k; j <= n; j += k)
-                a[j] = !a[j];
-            if (k < n && a[k])
-                a[k + 1] = !a[k + 1];
-        }
+	// your code goes here
 
-        for (int i = 1; i <= n; i++)
-            ans += a[i];
-        cout << ans << endl;
-    }
 }
+
 ```
 
 ---
