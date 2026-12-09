@@ -67,10 +67,11 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:47:58.063Z  
+**Submitted:** 2026-12-09T15:48:11.578Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
+
 using namespace std;
 int main() {
     int t;
@@ -117,7 +118,6 @@ int main() {
         cout << ans << endl;
     }
 }
-
 ```
 
 ---
