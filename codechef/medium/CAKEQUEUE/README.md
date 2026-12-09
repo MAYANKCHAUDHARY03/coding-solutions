@@ -64,17 +64,28 @@ So the customers leave in the order $2, 4, 1, 3$.
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:42:47.921Z  
+**Submitted:** 2026-12-09T15:43:58.823Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
 using namespace std;
-
 int main() {
-	// your code goes here
-
+    int t;
+    cin >> t;
+    while (t--) {
+        int n;
+        cin >> n;
+        pair<int, int> a[200005];
+        for (int i = 0; i < n; i++) {
+            cin >> a[i].first;
+            a[i].second = i + 1;
+        }
+        sort(a, a + n);
+        for (int i = 0; i < n; i++)
+            cout << a[i].second << " ";
+        cout << endl;
+    }
 }
-
 ```
 
 ---
