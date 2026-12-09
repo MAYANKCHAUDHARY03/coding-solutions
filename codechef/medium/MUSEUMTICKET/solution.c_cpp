@@ -1,0 +1,17 @@
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int t;
+    cin >> t;
+    while (t--) {
+        int n, a, mn = 101, sum = 0;
+        cin >> n;
+
+        for (int i = 0; i < n; i++) {
+            cin >> a;
+            mn = min(mn, a);
+            sum += mn;
+        }
+        cout << sum << endl;
+    }
+}
