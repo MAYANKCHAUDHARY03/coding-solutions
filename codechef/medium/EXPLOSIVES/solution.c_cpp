@@ -26,7 +26,6 @@ int main() {
                     sum = p[k] - b[i];
                 else
                     sum = p[k - 1];
-
                 if (sum + cnt >= n)
                     return true;
             }
