@@ -67,7 +67,7 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:47:36.074Z  
+**Submitted:** 2026-12-09T15:47:43.058Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
@@ -78,17 +78,17 @@ int main() {
     while (t--) {
         int n, m;
         cin >> n >> m;
-        vector<int> a(n), b(m);
+        vector < int > a(n), b(m);
         for (int i = 0; i < n; i++)
             cin >> a[i];
         for (int i = 0; i < m; i++)
             cin >> b[i];
         sort(a.begin(), a.end());
         sort(b.rbegin(), b.rend());
-        vector<long long> p(m + 1, 0);
+        vector < long long > p(m + 1, 0);
         for (int i = 0; i < m; i++)
             p[i + 1] = p[i] + b[i];
-        auto check = [&](int k) {
+        auto check = [ & ](int k) {
             if (p[k] >= n)
                 return true;
             for (int i = 0; i < m; i++) {
