@@ -56,17 +56,30 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:41:37.956Z  
+**Submitted:** 2026-12-09T15:42:19.294Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
 using namespace std;
-
 int main() {
-	// your code goes here
-
+    int t;
+    cin >> t;
+    while (t--) {
+        int n;
+        cin >> n;
+        int a[105];
+        for (int i = 0; i < n; i++)
+            cin >> a[i];
+        sort(a, a + n);
+        long long ans = 1e18, sum = 0;
+        for (int i = 1; i <= n; i++) {
+            sum += (i == 1 ? 0 : a[i - 1]);
+            long long cost = (2LL * (n - i) + 1) * a[0] + sum;
+            ans = min(ans, cost);
+        }
+        cout << ans << endl;
+    }
 }
-
 ```
 
 ---
