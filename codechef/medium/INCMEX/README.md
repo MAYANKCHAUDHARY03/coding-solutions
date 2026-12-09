@@ -58,17 +58,35 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:49:30.215Z  
+**Submitted:** 2026-12-09T15:50:19.209Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
 using namespace std;
-
+const long long MOD = 998244353;
 int main() {
-	// your code goes here
-
+    int t;
+    cin >> t;
+    while (t--) {
+        int n;
+        cin >> n;
+        vector<int> a(n), dp(n), st;
+        for (int i = 0; i < n; i++)
+            cin >> a[i];
+        long long ans = 1;
+        for (int i = n - 1; i >= 0; i--) {
+            while (!st.empty() && a[st.back()] <= a[i])
+                st.pop_back();
+            if (st.empty())
+                dp[i] = 1;
+            else
+                dp[i] = 1 + dp[st.back()];
+            ans = (ans * dp[i]) % MOD;
+            st.push_back(i);
+        }
+        cout << ans << endl;
+    }
 }
-
 ```
 
 ---
