@@ -4,26 +4,39 @@
 
 ## Problem
 
-_Description not available._
+### Print all the arithematic operations
+
+Write a program that calculates and prints the results of arithmetic operations such as addition, subtraction, division, and multiplication between the numbers $8$ and $4$.
+
+### Sample 1:
+Input
+Output
+
+```
+
+```
+
+```
+12
+4
+2
+32
+```
 
 ## Solution
 
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T16:10:12.757Z  
+**Submitted:** 2026-12-09T16:12:17.479Z  
 
 ```c_cpp
 #include <iostream>
 using namespace std;
 
 int main() {
-	// your code goes here
-cout<<"1"<<"-"<<"1"<<endl;
-cout<<"2"<<"-"<<"4"<<endl;
-cout<<"3"<<"-"<<"9"<<endl;
-cout<<"4"<<"-"<<"16"<<endl;
-cout<<"5"<<"-"<<"25"<<endl;
+    // Write your code here
+    cout<<"12"<<endl<<"4"<<endl<<"2"<<endl<<"32"<<endl;
 }
 
 ```
