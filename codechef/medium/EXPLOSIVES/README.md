@@ -67,7 +67,7 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:47:43.058Z  
+**Submitted:** 2026-12-09T15:47:58.063Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
@@ -98,7 +98,6 @@ int main() {
                     sum = p[k] - b[i];
                 else
                     sum = p[k - 1];
-
                 if (sum + cnt >= n)
                     return true;
             }
@@ -118,6 +117,7 @@ int main() {
         cout << ans << endl;
     }
 }
+
 ```
 
 ---
