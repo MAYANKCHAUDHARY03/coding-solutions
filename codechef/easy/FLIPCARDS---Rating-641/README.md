@@ -61,33 +61,19 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-10T06:25:52.995Z  
+**Submitted:** 2026-12-10T06:28:27.279Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
 
 using namespace std;
-
 int main() {
-    // your code goes here
     int t;
     cin >> t;
     while (t--) {
         int n, x;
         cin >> n >> x;
-        if (n == 0 || x == 0) {
-            cout << "0\n";
-        }
-        else if (x > n) {
-            cout << n << endl;
-        }
-        else if (x < n) {
-            cout << x << endl;
-        }
-
-        else {
-            cout << "0\n";
-        }
+        cout << min(x, n - x) << endl;
     }
 }
 ```
