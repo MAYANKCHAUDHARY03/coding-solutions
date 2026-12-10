@@ -61,7 +61,7 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-10T06:23:02.379Z  
+**Submitted:** 2026-12-10T06:25:52.995Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
@@ -75,14 +75,18 @@ int main() {
     while (t--) {
         int n, x;
         cin >> n >> x;
-        if (n == 0 || x == 0 || x == n) {
+        if (n == 0 || x == 0) {
             cout << "0\n";
         }
         else if (x > n) {
             cout << n << endl;
         }
-        else {
+        else if (x < n) {
             cout << x << endl;
+        }
+
+        else {
+            cout << "0\n";
         }
     }
 }
