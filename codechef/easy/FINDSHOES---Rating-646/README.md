@@ -57,29 +57,20 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-15T07:25:06.552Z  
+**Submitted:** 2026-12-15T07:26:20.463Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
 
 using namespace std;
-
 int main() {
-    // your code goes here
     int t;
     cin >> t;
     while (t--) {
         int n, m;
         cin >> n >> m;
-        if (m == 0) {
-            cout << 2 * n << endl;
-        }
-        else if (n >= m) {
-            cout << n + (n - m) << endl;
-        }
-        else if (m > n) {
-            cout << m - n << endl;
-        }
+        int left = max(0, n - m);
+        cout << left + n << endl;
     }
 }
 ```
